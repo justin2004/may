@@ -20,8 +20,8 @@
 ;printStackTrace (System.out)
 
 (use-fixtures :once prep)
-; (def not-init (atom ()))
-; (reset! not-init true)
+(def not-init (atom ()))
+(reset! not-init true)
 
 (deftest a-test
   (testing "FIXME, good."
@@ -31,11 +31,11 @@
 ;   (testing "FIXME, fail"
 ;     (is (= 0 1))))
 
-; (deftest b-test
-;   (testing "FIXME, I fail."
-;     (is (do
-;           (if @not-init
-;             (do
-;               (init)
-;               (reset! not-init false)))
-;           (apl-c "⍳5")))))
+(deftest b-test
+  (testing "FIXME, good."
+    (is (do
+          (if @not-init
+            (do
+              (may/init)
+              (reset! not-init false)))
+          (may/apl-c "⍳5")))))

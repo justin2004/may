@@ -11,7 +11,9 @@
   "start up Dyalog APL"
   []
   (py/run-simple-string "import sys")
-  (py/run-simple-string "sys.path.append('/root/pynapl')")
+  (py/run-simple-string "sys.path.extend(['/root/pynapl', 'pynapl'])")
+  ; APLPyConnect.py:186 TypeError: signal handler must be signal.SIG_IGN, signal.SIG_DFL, or a callable object
+  (py/run-simple-string "import signal; signal.signal(signal.SIGINT, signal.default_int_handler)") ; APLPyConnect.py:44
   ; (py/run-simple-string "from pynapl import APL")
   (require-python '[pynapl.APL :as pnapl])
   ; (def apl-instance (pnapl/APL))
@@ -19,7 +21,7 @@
   ; (in-ns 'may.core)
   ; (eval '(def apl-instance (pnapl/APL)))
   ; (def apl-instance (pnapl/APL))
-  (eval '(reset! apl-instance (pnapl/APL))))
+  (eval '(reset! may.core/apl-instance (pnapl/APL))))
 
 (comment (init))
 
