@@ -15,22 +15,18 @@
 ;printStackTrace (System.out)
 
 (use-fixtures :once prep)
-(def not-init (atom ()))
-(reset! not-init true)
 
-(deftest a-test
-  (testing "FIXME, good."
-    (is (= 1 1))))
+(deftest iota-test
+  (is (= [1 2 3 4 5] (may/apl-c "⍳5"))))
 
-; (deftest c-test
-;   (testing "FIXME, fail"
-;     (is (= 0 1))))
+(deftest identity-matrix-test
+  (is (= [[1 0 0] [0 1 0] [0 0 1]] (may/apl-c "∘.=⍨⍳3"))))
 
-(deftest b-test
-  (testing "FIXME, good."
-    (is (do
-          (if @not-init
-            (do
-              (may/init)
-              (reset! not-init false)))
-          (may/apl-c "⍳5")))))
+(deftest interact-test
+  (is (= [1 0 0] (first (may/apl-c "∘.=⍨⍳3")))))
+
+(deftest send-data-test
+  (is (= [3] (may/apl-c "⍴⊃∆" [2 4 6]))))
+
+(deftest clojure-data-test
+  (is (= [[2 4 6] [2 4 6] [2 4 6]] (may/apl-c "3 3 ⍴ ⊃∆" [2 4 6]))))
