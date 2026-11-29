@@ -1,6 +1,5 @@
 (ns may.example
-  (:require  [may.core :as may]
-             [may.core :refer [apl-instance]])) ; TODO until i figure out a better way this is necessary
+  (:require [may.core :as may]))
 
 ; this is an example of using may
 

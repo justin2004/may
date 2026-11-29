@@ -1,11 +1,6 @@
-; TODO need to figure out how to get an instance 
-; of `apl-instance` in here
 (ns may.core-test
   (:require [clojure.test :refer :all]
-            ; [may.core :refer :all]
-            [may.core :as may]
-            [may.core :refer [apl-instance]]
-            ))
+            [may.core :as may]))
 
 (defn prep [f]
   (try

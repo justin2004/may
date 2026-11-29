@@ -40,8 +40,7 @@ I am just playing around with it for now.
 
 ```clojure
 (ns may.example
-  (:require  [may.core :as may]
-             [may.core :refer [apl-instance]]))
+  (:require [may.core :as may]))
 
 ; this is an example of using may
 
