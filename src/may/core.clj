@@ -2,7 +2,6 @@
   (:require 
     ; [may.core :as core]
             [libpython-clj2.java-api :as ja]
-            [libpython-clj2.require :refer [require-python]]
             [libpython-clj2.python :as py :refer [py. py.. py.-]]))
 
 (def apl-instance (atom ()))
@@ -10,16 +9,12 @@
 (defn init 
   "start up Dyalog APL"
   []
+  (py/initialize!)
   (py/run-simple-string "import sys")
-  (py/run-simple-string "sys.path.append('/root/pynapl')")
-  ; (py/run-simple-string "from pynapl import APL")
-  (require-python '[pynapl.APL :as pnapl])
-  ; (def apl-instance (pnapl/APL))
-  ; (eval '(def apl-instance (pnapl/APL)))
-  ; (in-ns 'may.core)
-  ; (eval '(def apl-instance (pnapl/APL)))
-  ; (def apl-instance (pnapl/APL))
-  (eval '(reset! apl-instance (pnapl/APL))))
+  (py/run-simple-string "sys.path.extend(['/root/pynapl', 'pynapl'])")
+  ; APLPyConnect.py:186 TypeError: signal handler must be signal.SIG_IGN, signal.SIG_DFL, or a callable object
+  (py/run-simple-string "import signal; signal.signal(signal.SIGINT, signal.default_int_handler)") ; APLPyConnect.py:44
+  (reset! apl-instance (py/call-attr (py/import-module "pynapl.APL") "APL")))
 
 (comment (init))
 
